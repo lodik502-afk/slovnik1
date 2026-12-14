@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f1e8">
+  <title>Слово под ударением</title>
+  <style>
+    :root{color-scheme:light;--paper:#f6f1e8;--ink:#252c26;--muted:#6d766d;--line:#deded2;--green:#466a50;--green-light:#e4ede3;--orange:#c77447;--white:#fffdf8;--red:#a64e43}
+    *{box-sizing:border-box} body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 "Segoe UI",Arial,sans-serif;min-height:100vh} button{font:inherit;color:inherit;cursor:pointer} button:focus-visible{outline:3px solid #bd7048;outline-offset:3px}
+    .shell{max-width:980px;margin:0 auto;padding:32px 28px 46px}.top{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:18px}.brand{display:flex;align-items:center;gap:12px;font-weight:700;letter-spacing:-.02em}.mark{width:34px;height:34px;border-radius:50%;background:var(--green);position:relative}.mark:after{content:"";position:absolute;left:11px;top:8px;width:9px;height:15px;border-right:2px solid #fffdf8;border-bottom:2px solid #fffdf8;transform:rotate(38deg)}.small{font-size:13px;color:var(--muted)}
+    main{max-width:690px;margin:0 auto}.intro{text-align:center;padding:44px 0 25px}.intro h1{font:500 clamp(31px,5vw,46px)/1.12 Georgia,serif;letter-spacing:-.035em;margin:0 0 12px}.intro p{margin:0;color:var(--muted)}
+    .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:20px}.stat{padding:12px 14px;border:1px solid var(--line);border-radius:13px;background:rgba(255,253,248,.58);display:flex;align-items:baseline;justify-content:space-between;gap:8px}.stat span{font-size:13px;color:var(--muted)}.stat strong{font-variant-numeric:tabular-nums;font-size:19px;font-weight:650}
+    .progress-head{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin:0 2px 8px}.track{height:5px;border-radius:9px;background:#e4e0d6;overflow:hidden;margin-bottom:18px}.fill{height:100%;width:0;background:var(--green);transition:width .35s ease}
+    .card{min-height:350px;background:var(--white);border:1px solid var(--line);border-radius:18px;padding:27px clamp(20px,5vw,48px) 25px;box-shadow:0 12px 28px rgba(48,55,43,.055);display:flex;flex-direction:column;align-items:center;text-align:center}.tag{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}.word{font:500 clamp(34px,7vw,54px)/1.2 Georgia,serif;letter-spacing:-.025em;margin:28px 0 9px}.letter-choice{font:inherit;letter-spacing:inherit;color:inherit;background:transparent;border:0;border-bottom:2px dotted var(--line);padding:0 1px;cursor:pointer;border-radius:3px}.letter-choice:hover:not(:disabled){color:var(--green);border-bottom-color:var(--green)}.letter-choice:disabled{cursor:default}.letter-choice.correct{color:#294a32;background:var(--green-light);border-bottom-color:#9bb39b}.letter-choice.wrong{color:#7e372e;background:#f7e9e3;border-bottom-color:#dfa596}.hint{min-height:24px;color:var(--muted);font-size:14px}.letter-word{display:block;margin:20px 0 18px}.syllable{border:1px solid var(--line);background:#fffdf8;border-radius:9px;padding:10px 14px;min-width:52px;font:500 19px/1.2 Georgia,serif;transition:background .15s,border-color .15s,transform .15s}.syllable:hover:not(:disabled){border-color:var(--green);transform:translateY(-1px)}.syllable:disabled{cursor:default}.syllable.correct{background:var(--green-light);border-color:#9bb39b;color:#294a32}.syllable.wrong{background:#f7e9e3;border-color:#dfa596;color:#7e372e}.answer{font-size:14px;min-height:24px;font-weight:600}.answer.good{color:var(--green)}.answer.bad{color:var(--red)}
+    .actions{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:18px}.primary,.secondary{border-radius:10px;padding:11px 20px;font-weight:650;transition:transform .15s,background .15s}.primary{background:var(--green);color:white;border:1px solid var(--green)}.primary:hover{background:#35563e;transform:translateY(-1px)}.secondary{background:transparent;border:1px solid var(--line);color:var(--muted)}.secondary:hover{background:#ede9df}.primary:disabled{opacity:.42;cursor:not-allowed;transform:none}.below{display:flex;justify-content:space-between;align-items:center;margin-top:17px;font-size:13px;color:var(--muted)}.text-button{border:0;background:none;color:var(--green);padding:5px 0;text-decoration:underline;text-underline-offset:3px}.text-button:hover{color:#294a32}.done{padding:36px 0 12px}.done h2{font:500 31px Georgia,serif;margin:0 0 8px}.done p{color:var(--muted);margin:0 0 20px}
+    @media(max-width:560px){.shell{padding:20px 16px 34px}.top{padding-bottom:14px}.small{font-size:12px}.intro{padding:34px 0 20px}.stats{gap:7px}.stat{padding:10px 9px;display:block}.stat span{display:block;font-size:12px}.stat strong{font-size:18px}.card{min-height:330px;padding:24px 16px}.below{gap:14px}.actions{gap:8px}.primary,.secondary{padding:10px 15px}}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header class="top"><div class="brand"><span class="mark" aria-hidden="true"></span><span>Слово под ударением</span></div><div class="small">Тренажёр орфоэпии</div></header>
+    <main>
+      <section class="intro"><h1>Поставь ударение</h1><p>Нажми на гласную букву, на которую падает ударение.</p></section>
+      <section class="stats" aria-label="Статистика"><div class="stat"><span>Верно</span><strong id="correct">0</strong></div><div class="stat"><span>Ошибки</span><strong id="wrong">0</strong></div><div class="stat"><span>Серия</span><strong id="streak">0</strong></div></section>
+      <div class="progress-head"><span>Карточка <b id="cardNum">1</b> из <b id="total">0</b></span><span id="remaining">Осталось: 0</span></div><div class="track" aria-hidden="true"><div class="fill" id="fill"></div></div>
+      <section class="card" id="card" aria-live="polite">
+        <div class="tag" id="category">Имя прилагательное</div><div class="word" id="word"></div><div class="hint" id="hint">Нажми на гласную букву, на которую падает ударение</div>
+        <div class="letter-word" id="syllables"></div><div class="answer" id="answer"></div>
+        <div class="actions"><button class="primary" id="next" disabled>Дальше</button><button class="secondary" id="skip">Пропустить</button></div>
+      </section>
+      <div class="below"><span>Слова идут в случайном порядке</span><button class="text-button" id="reset">Сбросить статистику</button></div>
+    </main>
+  </div>
+<script>
+const words = [
+  {w:'верна',s:4,c:'Прилагательное'}, {w:'значимый',s:2,c:'Прилагательное'}, {w:'красивее',s:4,c:'Прилагательное'}, {w:'красивейший',s:6,c:'Прилагательное'}, {w:'кухонный',s:1,c:'Прилагательное'}, {w:'ловка',s:4,c:'Прилагательное'}, {w:'мозаичный',s:4,c:'Прилагательное'}, {w:'оптовый',s:3,c:'Прилагательное'}, {w:'прозорливый',s:7,c:'Прилагательное'}, {w:'прозорлива',s:7,c:'Прилагательное'}, {w:'сливовый',s:2,c:'Прилагательное'},
+  {w:'брала',s:4,c:'Глагол'}, {w:'бралась',s:4,c:'Глагол'}, {w:'взяла',s:4,c:'Глагол'}, {w:'взялась',s:4,c:'Глагол'}, {w:'влилась',s:4,c:'Глагол'}, {w:'ворвалась',s:6,c:'Глагол'}, {w:'воспринять',s:7,c:'Глагол'}, {w:'восприняла',s:9,c:'Глагол'}, {w:'воспринялась',s:9,c:'Глагол'}, {w:'воссоздала',s:9,c:'Глагол'}, {w:'вручит',s:4,c:'Глагол'}, {w:'гнала',s:4,c:'Глагол'}, {w:'гналась',s:4,c:'Глагол'}, {w:'добрала',s:6,c:'Глагол'}, {w:'добралась',s:6,c:'Глагол'}, {w:'дождалась',s:6,c:'Глагол'}, {w:'дозвонится',s:6,c:'Глагол'}, {w:'дозировать',s:3,c:'Глагол'}, {w:'ждала',s:4,c:'Глагол'}, {w:'жилось',s:3,c:'Глагол'}, {w:'закупорить',s:3,c:'Глагол'}, {w:'занять',s:3,c:'Глагол'}, {w:'занял',s:3,c:'Глагол'}, {w:'заняла',s:5,c:'Глагол'}, {w:'заняли',s:3,c:'Глагол'}, {w:'заперла',s:6,c:'Глагол'}, {w:'заперлись',s:6,c:'Глагол'}, {w:'запломбировать',s:11,c:'Глагол'}, {w:'защемит',s:5,c:'Глагол'}, {w:'звала',s:4,c:'Глагол'}, {w:'звонит',s:4,c:'Глагол'}
+];
+const vowels = new Set('аеёиоуыэюя');
+const storageKey='accent-trainer-v1';
+let stats=JSON.parse(localStorage.getItem(storageKey)||'{"correct":0,"wrong":0,"streak":0,"mastered":[]}');
+let deck=[],current=null,answered=false,position=0,finished=false;
+const $=id=>document.getElementById(id);
+function save(){localStorage.setItem(storageKey,JSON.stringify(stats));paintStats()}
+function paintStats(){$('correct').textContent=stats.correct;$('wrong').textContent=stats.wrong;$('streak').textContent=stats.streak}
+function shuffle(a){for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function parts(word){let out=[],start=0;for(let i=0;i<word.length;i++){if(vowels.has(word[i])){out.push({text:word.slice(start,i+1),vowel:i});start=i+1}}if(start<word.length&&out.length)out[out.length-1].text+=word.slice(start);return out}
+function setDeck(){finished=false;deck=shuffle(words.map((_,i)=>i));position=0;show()}
+function show(){if(position>=deck.length){finish();return} current=words[deck[position]];answered=false;$('card').classList.remove('done');$('category').textContent=current.c;const wordBox=$('word');wordBox.replaceChildren();[...current.w].forEach((letter,i)=>{if(vowels.has(letter)){const b=document.createElement('button');b.type='button';b.className='letter-choice';b.textContent=letter;b.dataset.index=i;b.setAttribute('aria-label',`Буква ${letter}, позиция ${i+1}`);b.addEventListener('click',()=>choose(i));wordBox.append(b)}else{wordBox.append(document.createTextNode(letter))}});$('hint').textContent='Нажми на гласную букву, на которую падает ударение';$('answer').textContent='';$('answer').className='answer';$('next').disabled=true;$('next').textContent='Дальше';$('skip').hidden=false;
+ $('cardNum').textContent=position+1;$('total').textContent=deck.length;$('remaining').textContent=`Осталось: ${deck.length-position}`;$('fill').style.width=`${position/deck.length*100}%`}
+function choose(index){if(answered)return;answered=true;const ok=index===current.s;document.querySelectorAll('.letter-choice').forEach(b=>{b.disabled=true;const i=Number(b.dataset.index);if(i===current.s)b.classList.add('correct');if(!ok&&i===index)b.classList.add('wrong')});const answer=$('answer');const marked=[...current.w];marked[current.s]+='́';answer.textContent=`${ok?'Верно':'Правильно'}: ${marked.join('')}`;if(ok){stats.correct++;stats.streak++;stats.mastered.push(current.w);answer.classList.add('good')}else{stats.wrong++;stats.streak=0;answer.classList.add('bad')}save();$('hint').textContent=ok?'Отлично, так держать!':'Запомни правильное ударение';$('next').disabled=false}
+function advance(){position++;show()}
+function finish(){finished=true;$('category').textContent='Тренировка завершена';$('word').textContent='Готово!';$('hint').textContent='';$('answer').textContent=`Верных ответов: ${stats.correct} · Ошибок: ${stats.wrong}`;$('answer').className='answer';$('next').textContent='Ещё раз';$('next').disabled=false;$('skip').hidden=true;$('remaining').textContent='Все карточки пройдены';$('fill').style.width='100%'}
+$('next').addEventListener('click',()=>{if(finished){setDeck()}else{advance()}});$('skip').addEventListener('click',advance);$('reset').addEventListener('click',()=>{stats={correct:0,wrong:0,streak:0,mastered:[]};save();setDeck()});
+paintStats();setDeck();
+</script>
+</body>
+</html>
+
+
+
+
